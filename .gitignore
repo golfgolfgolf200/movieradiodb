@@ -1,0 +1,22 @@
+# Deny-by-default allowlist: ignore everything except explicitly permitted showcase files
+*
+!.gitignore
+!README.md
+
+# Explicitly block secrets, environments, keys, and local tooling even if unignored
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.vscode/
+.idea/
