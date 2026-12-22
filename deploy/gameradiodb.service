@@ -1,0 +1,32 @@
+[Unit]
+Description=GameRadioDB Next.js Production Server (Port 3010)
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=gameradiodb
+Group=gameradiodb
+WorkingDirectory=/srv/gameradiodb.com
+Environment=NODE_ENV=production
+Environment=PORT=3010
+Environment=HOSTNAME=127.0.0.1
+EnvironmentFile=/srv/gameradiodb.com/.env
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=3
+
+# Process & Filesystem Containment (Matches x401 isolation model)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/gameradiodb.com/.next/cache
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target
