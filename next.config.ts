@@ -28,7 +28,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
+        source: "/embed/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: cspHeader.replace("frame-ancestors 'none'", "frame-ancestors *") },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+      {
+        source: "/((?!embed/).*)", 
         headers: [
           { key: "Content-Security-Policy", value: cspHeader },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },

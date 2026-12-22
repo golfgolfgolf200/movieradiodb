@@ -1,3 +1,4 @@
+import { EmbedTunerCard } from "@/components/EmbedTunerCard";
 import { HartAvenueYouTubeShowcase } from "@/components/HartAvenueYouTubeShowcase";
 import type { Metadata } from "next";
 import { pool } from "@/lib/db";
@@ -186,6 +187,8 @@ export default async function RadioTunerPage() {
       </div>
 
       <RadioTunerClient stations={stations} siteName="MovieRadioDB" mediaLabel="In-Movie Context" entityBasePath="/movie" trademarkSubject="Movie titles" />
+
+      <EmbedTunerCard siteDomain="movieradiodb.com" />
 
       <HartAvenueYouTubeShowcase />
     </div>
