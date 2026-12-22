@@ -1,3 +1,4 @@
+import { PlayHartAvenueButton } from "@/components/PlayHartAvenueButton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -104,7 +105,16 @@ export default async function GenrePage({
           Verified tracklists, in-game radio stations, and official scores featuring {data.displayTitle}.
         </p>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <PlayHartAvenueButton label={`▶ Stream 108.0 FM (${data.displayTitle} Vibes)`} className="py-2 px-3.5 rounded-lg" />
+          <a
+            href="https://newcityradio.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3.5 py-2 text-xs font-mono font-semibold text-cyan-300 hover:bg-cyan-500/20"
+          >
+            Rain Window &amp; Live FM &#8599;
+          </a>
           <a
             href={commerce.amazonUrl}
             target="_blank"
